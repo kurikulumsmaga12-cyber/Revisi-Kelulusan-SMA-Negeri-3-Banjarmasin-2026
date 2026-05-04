@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelulusan 2026 | SMAN 3 Banjarmasin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { 
+            --midnight: #0a192f; 
+            --midnight-light: #172a45; 
+            --gold: #d4af37; 
+            --white: #ffffff; 
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(10, 25, 47, 0.92), rgba(10, 25, 47, 0.92)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--white); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        .container {
+            background: rgba(23, 42, 69, 0.85); backdrop-filter: blur(20px);
+            padding: 40px; border-radius: 25px; border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6); text-align: center; max-width: 480px; width: 90%;
+        }
+        .logo-img {
+            width: 140px; /* Ukuran logo disesuaikan */
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
+        }
+        .gold-text { color: var(--gold); text-transform: uppercase; letter-spacing: 2.5px; font-weight: 800; margin-bottom: 5px; }
+        h3 { margin-top: 0; font-weight: 400; font-size: 1.2rem; }
+        .divider { border: 0; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 30px 0; }
+        
+        .input-section { margin-top: 10px; }
+        input {
+            width: 100%; padding: 16px; background: rgba(255, 255, 255, 0.95); border: 2px solid transparent; border-radius: 15px;
+            font-size: 1.1rem; text-align: center; box-sizing: border-box; margin-bottom: 15px; color: #1a1a1a;
+            outline: none; transition: 0.4s; font-weight: 600;
+        }
+        input:focus { border-color: var(--gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        
+        button {
+            background: linear-gradient(45deg, #d4af37, #f1c40f); color: var(--midnight); border: none; padding: 16px;
+            border-radius: 15px; font-weight: 800; width: 100%; cursor: pointer; transition: 0.3s;
+            font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); filter: brightness(1.1); }
+        
+        #msg { margin-top: 20px; font-weight: 600; padding: 14px; border-radius: 12px; display: none; }
+        .error { background: rgba(255, 71, 87, 0.2); color: #ff6b81; border: 1px solid #ff4757; }
+        .success { background: rgba(46, 204, 113, 0.2); color: #2ecc71; border: 1px solid #2ecc71; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Menggunakan Link Logo Terbaru -->
+    <img src="https://cdn.phototourl.com/free/2026-05-01-dfd731c6-3da6-44f7-8308-8ed24d7dae8b.png" alt="Logo SMAN 3 Banjarmasin" class="logo-img">
+    
+    <h1 class="gold-text">PENGUMUMAN KELULUSAN</h1>
+    <h3>SMA Negeri 3 Banjarmasin</h3>
+    <p style="opacity: 0.7; font-size: 0.9rem; margin-top: -5px;">Tahun Pelajaran 2025/2026</p>
+    
+    <div class="divider"></div>
+
+    <div class="input-section">
+        <input type="text" id="nisInput" placeholder="Masukkan NIS Siswa">
+        <button onclick="prosesCek()">CEK STATUS KELULUSAN</button>
+    </div>
+
+    <div id="msg"></div>
+
+    <p style="font-size: 0.75rem; margin-top: 40px; opacity: 0.5;">&copy; 2026 Tim Kurikulum SMA Negeri 3 Banjarmasin</p>
+</div>
+
+<script>
+    // Data NIS (Pastikan diisi sesuai data Excel Anda)
+    const dataSKL = {
+        "10505": "https://drive.google.com/file/d/1fXZnRpMLZFyiE4filbgK7au78Vu9SzlS/view?usp=drivesdk",
+        "10546": "https://drive.google.com/file/d/1WTDHc4c_WmM2YjcTMEtF-OcXcXzPUoDp/view?usp=drivesdk",
+        "10506": "https://drive.google.com/file/d/1cmxlnQvvEHgaCnnxMQP9l6dP5VirzwO2/view?usp=drivesdk",
+        "10507": "https://drive.google.com/file/d/10GCTaJR8tCfHMZ4AJG_Zzvvl0OISxLTr/view?usp=drivesdk",
+        "10471": "https://drive.google.com/file/d/1exWSZ_CXGxWbyWbq-jjb37scUBEKDOYR/view?usp=drivesdk",
+        "10586": "https://drive.google.com/file/d/17uXPipfBn3D3Uh6J__Ty4XYSb9jqZD5l/view?usp=drivesdk",
+        "10549": "https://drive.google.com/file/d/1fl2UYzAUyJ-hs1L_dPxSNCXoZOzJHb7p/view?usp=drivesdk",
+        "10474": "https://drive.google.com/file/d/1Zs8xFMVaj-5vMHy1GIiw2yFCpt-XTsV_/view?usp=sharing",
+        "10475": "https://drive.google.com/file/d/1pBjFlbwfqNDjpUAkfC_pAhL7NgUPHJsB/view?usp=drivesdk",
+        "10627": "https://drive.google.com/file/d/1esg4rYp4JRqmaxvtqClN6PmTUO0407Gt/view?usp=drivesdk",
+        "10476": "https://drive.google.com/file/d/1ouYk6JckJADWGQj47HVyNJIi0K0jrUtv/view?usp=drivesdk",
+        "10591": "https://drive.google.com/file/d/1xkZJj39cOamIDRk8_YLTwru5QQZWU82u/view?usp=drivesdk",
+        "10515": "https://drive.google.com/file/d/1RBAC5FcoHk15HG5Ya8JebAIEbzgWl_xG/view?usp=drivesdk",
+        "10597": "https://drive.google.com/file/d/1GwRG6KRozNk46eD3i_5cmk2xB1Ip1ahu/view?usp=drivesdk",
+        "10518": "https://drive.google.com/file/d/1D_V_y6RJ6QQb2hZNIrSidscZ6HKytCK2/view?usp=drivesdk",
+        "10520": "https://drive.google.com/file/d/1hbbtf-0WnH51DbcCvwv8mkYK9yp7wc_W/view?usp=drivesdk",
+        "10562": "https://drive.google.com/file/d/1WOwX4TZIuw95P-b9u6RhGxJLcwhOZkP4/view?usp=drivesdk",
+        "10566": "https://drive.google.com/file/d/153IJaE8-uqgOQCMZO0IqtG4MmIZ5Dul2/view?usp=drivesdk",
+        "10638": "https://drive.google.com/file/d/1dLhe9Pv45BZdutSfjVtubpF0c90WDlhw/view?usp=drivesdk",
+        "10605": "https://drive.google.com/file/d/1IfldeD5LoHw7ZYlYxkScGr-9UAGrhE_b/view?usp=drivesdk",
+        "10606": "https://drive.google.com/file/d/1yVyL7a02WQrA5m3dik6-eY4-XOlzHn5K/view?usp=drivesdk",
+        "10487": "https://drive.google.com/file/d/1pIfFgw3xW5iOrKfvOroFnN3oyC5qZXMX/view?usp=drivesdk",
+        "10678": "https://drive.google.com/file/d/1Ut_Sjh9xJ3JDoSHG_tnw7W4eAP0GmPRm/view?usp=drivesdk",
+        "10679": "https://drive.google.com/file/d/1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR-RqaFEi/view?usp=drivesdk",
+        "10568": "https://drive.google.com/file/d/1Q32g9TLEBqgc9eICYUfttQEVfV-kWc0O/view?usp=sharing",
+        "10572": "https://drive.google.com/file/d/1_ASehbwTqWklvgsmUspBMTQJ-8ILCXdZ/view?usp=drivesdk",
+        "10647": "https://drive.google.com/file/d/12Z8WDuUqT3oiY1MwET20GS0edhVouYKe/view?usp=drivesdk",
+        "10953": "https://drive.google.com/file/d/14P473h_RPTJMZimzel7bKmw-7fktPZXr/view?usp=drivesdk",
+        "10687": "https://drive.google.com/file/d/17al-L-ZJkN3003ccq6rDXaUbqR-gCHav/view?usp=drivesdk",
+        "10496": "https://drive.google.com/file/d/1hvs39mccz6Eae80qvpci8yclf1DzSSia/view?usp=drivesdk",
+        "10615": "https://drive.google.com/file/d/1fbgqPAt7OfyA4Fe9euz9IecA3Z7Xr24_/view?usp=drivesdk",
+        "10616": "https://drive.google.com/file/d/1SXz1TYTzWI34mUpjmtWJsh5Z0MPsAud-/view?usp=drivesdk",
+        "10653": "https://drive.google.com/file/d/1HEEjcdTaQL67gTlEAdYLb9KKfAW4vFEk/view?usp=drivesdk",
+        "10621": "https://drive.google.com/file/d/1yjp3DoAi7ZrVp7JCBNLBh4J5wWLO37vU/view?usp=drivesdk",
+        "10584": "https://drive.google.com/file/d/1OgDPJqkLYZ_ZiWDHrUPSrH7qwqg7LYDy/view?usp=drivesdk",
+        "10472": "https://drive.google.com/file/d/13zXhSTkIsTf0EZu6Ju2zH8DfXcoW1ijq/view?usp=drivesdk",
+        "10705": "https://drive.google.com/file/d/1oeGwGVouqcBr1frMaP7XHfOsXyREFTfi/view?usp=drivesdk",
+        "10624": "https://drive.google.com/file/d/1hKI4MxDybqPVanN1i99rm75-cKHJO1s9/view?usp=drivesdk",
+        "10509": "https://drive.google.com/file/d/16d0yfIHFSiRcaPMnfyOOiKJssJZFmpd3/view?usp=drivesdk",
+        "10551": "https://drive.google.com/file/d/1Y4o0IAl1-3h8cNPMLlmk9ecMNCO9xxc9/view?usp=drivesdk",
+        "10589": "https://drive.google.com/file/d/13JNrN5jSmtVeiWPf_uI6J50eNhwYv3ci/view?usp=sharing",
+        "10512": "https://drive.google.com/file/d/1UpXPIRA-lhLXQ_eFjyRSMa6zZmdOZE2E/view?usp=drivesdk",
+        "10628": "https://drive.google.com/file/d/1mvbNwDl7QojwYxlG9JUFGMJJiNW571MJ/view?usp=drivesdk",
+        "10665": "https://drive.google.com/file/d/16-Fl2iVMms3G8z2GJV2ZgpgKJ3vO6mBH/view?usp=drivesdk",
+        "10556": "https://drive.google.com/file/d/1jibUhwV1poV3QAcHp3zP17Y4dn8hxY0o/view?usp=drivesdk",
+        "10516": "https://drive.google.com/file/d/1eS92wiB6z7EnjN9XG352iOtvh-AzUu5P/view?usp=drivesdk",
+        "10668": "https://drive.google.com/file/d/1CFRbFbQPbG-jAutWBySAiXemXS13vLyX/view?usp=drivesdk",
+        "10521": "https://drive.google.com/file/d/1wSvg80pSQmltg7EiGfMNNGACcR5LK5VR/view?usp=drivesdk",
+        "10563": "https://drive.google.com/file/d/1V_ebhjxhGtArdqOxKq0ooPr_ZTIEh0sO/view?usp=sharing",
+        "10564": "https://drive.google.com/file/d/1MYCoeRiTXElB_TF300vw6c3Bxd2YsCXv/view?usp=drivesdk",
+        "10603": "https://drive.google.com/file/d/1fjCxKzSPiK2MSL_E8fISTZ6Q-kHBotHe/view?usp=drivesdk",
+        "10672": "https://drive.google.com/file/d/1i0TPGudIOg9yy0HKUtCnYUIRtoKp3D3t/view?usp=drivesdk",
+        "10637": "https://drive.google.com/file/d/1WKyqRy_5y_bf1Ib-F6dq4LnXF6tDc4we/view?usp=drivesdk",
+        "10639": "https://drive.google.com/file/d/1hJbt2_vgFmFOWApFGEgEsTcn9BOMzq7G/view?usp=drivesdk",
+        "10674": "https://drive.google.com/file/d/1WNBpzuUN6klt5_1u6svQnaMf8ldO4OOh/view?usp=drivesdk",
+        "10675": "https://drive.google.com/file/d/1lHYItbPUZG_28KR8y_r_p4E_awCg5eRQ/view?usp=drivesdk",
+        "10527": "https://drive.google.com/file/d/1d-83yzHR1zvHBI67U9IGyH8oVYpdCkiC/view?usp=drivesdk",
+        "10488": "https://drive.google.com/file/d/1ODsjbb3ZsRHhnh_-p9R9lee_IxLdX8hs/view?usp=drivesdk",
+        "10529": "https://drive.google.com/file/d/1D4WZkU-PhdyjEJAYk9Z046xTvWA6jBxH/view?usp=drivesdk",
+        "10569": "https://drive.google.com/file/d/1YQsisOuSXXfc3QREjZQp8yK8yAMDiaMc/view?usp=drivesdk",
+        "10609": "https://drive.google.com/file/d/1VD_gAtrjkn1VHxHWKu7RZ4BFDbNMohHn/view?usp=sharing",
+        "10491": "https://drive.google.com/file/d/1bHJL0mly_gwzidpyR_EXf-Gq8wPXWnfo/view?usp=drivesdk",
+        "10685": "https://drive.google.com/file/d/17R9nO066lDA-R1QVliMh4AFQQYgJ04UB/view?usp=drivesdk",
+        "10612": "https://drive.google.com/file/d/1Ms-RcqN-OlZiRc_T26y0bCVyF1mBvx3c/view?usp=drivesdk",
+        "10536": "https://drive.google.com/file/d/1aExGAfFAkMMf9Dy-aDQodjOW2rKnh_ZW/view?usp=drivesdk",
+        "10497": "https://drive.google.com/file/d/1d0AY0FHduE_9Ed0JIIUBlJvTe7AfuRxQ/view?usp=drivesdk",
+        "10537": "https://drive.google.com/file/d/18uF4XHIi9f_mxa_BqbdXPm2MlYx6BAnE/view?usp=drivesdk",
+        "10619": "https://drive.google.com/file/d/1I87JipkB2kMQi8_xZuNuhv3W8SFxHA33/view?usp=drivesdk",
+        "10504": "https://drive.google.com/file/d/1TbHNKMY1tbzRupgQqsOIXMHfJQRZp3V6/view?usp=drivesdk",
+        "10622": "https://drive.google.com/file/d/1aVvl0jbp_CDMMKV5cYGluS84AiUKB9EO/view?usp=drivesdk",
+        "10473": "https://drive.google.com/file/d/1NNMh2iLboH4609OwrJqOUQ_nFJsJta1s/view?usp=drivesdk",
+        "10550": "https://drive.google.com/file/d/1_2pSlehbjHFVQqJNKwRODnEGobHrxC28/view?usp=drivesdk",
+        "10510": "https://drive.google.com/file/d/1LmLvVB2i9cJYLFkpIqs7so-FpZQQVF3K/view?usp=drivesdk",
+        "10588": "https://drive.google.com/file/d/1F33gDwq2DXGp081bvHejRJ_aOvf3i7Gr/view?usp=drivesdk",
+        "10511": "https://drive.google.com/file/d/1lMf-MMoRUby2m8_Kw82T2oyMoPxZr8gX/view?usp=drivesdk",
+        "10707": "https://drive.google.com/file/d/1abQAsTtyUwZ206RCkwLLrVwj8dXLgoYf/view?usp=drivesdk",
+        "10590": "https://drive.google.com/file/d/1BlxE3Y6wh3nn4LPeFdXYpx21KFnb6Vv6/view?usp=drivesdk",
+        "10554": "https://drive.google.com/file/d/1hLKOSsxI9cN67UdsZvR5Xw4b9LAr-SW-/view?usp=drivesdk",
+        "10632": "https://drive.google.com/file/d/155m5_KsUjwbBOyoCE0Zh_G8aNBvVMCHV/view?usp=drivesdk",
+        "10595": "https://drive.google.com/file/d/1_0lv7jEn-R1_Gd7NFQHFDJUKjqB1a-16/view?usp=drivesdk",
+        "10479": "https://drive.google.com/file/d/1W6B51KqtsO2lkk3dI2AlQ-x5PU8xFQhj/view?usp=drivesdk",
+        "10480": "https://drive.google.com/file/d/1Qlzr3tejl2ZSkj3OJ_y-9oZQM5Sr6Ho9/view?usp=drivesdk",
+        "10481": "https://drive.google.com/file/d/1OhGJgSqM6vQlKVjjFHdMYQReQZBQPgdi/view?usp=drivesdk",
+        "10600": "https://drive.google.com/file/d/1SAq0EyoGdtMgpSmtA_CTGm7V8ATUnCrH/view?usp=drivesdk",
+        "10599": "https://drive.google.com/file/d/1kzWguG5vPjx91Xlt18Or2JPwbfPnxk37/view?usp=drivesdk",
+        "10522": "https://drive.google.com/file/d/1V6CQ6ZJZa5vIEE7memoKap0DumARgnd2/view?usp=drivesdk",
+        "10561": "https://drive.google.com/file/d/1I9AljrAc5c30VHmOjITz_icMbYfO1IU0/view?usp=drivesdk",
+        "10565": "https://drive.google.com/file/d/1ba1D_fWi1vxmrnTl5cDyrbxRAzmht4-F/view?usp=drivesdk",
+        "10525": "https://drive.google.com/file/d/1mIIfqmNDRaZxhjineNFKfGeLJkaScuia/view?usp=drivesdk",
+        "10640": "https://drive.google.com/file/d/17Jik-yDtu3NNa-j_aCatl3o5DmaHQXo7/view?usp=drivesdk",
+        "10641": "https://drive.google.com/file/d/1mz0_dg_hyqFUGf9nINwqA1MKoP1Vx3eM/view?usp=drivesdk",
+        "10571": "https://drive.google.com/file/d/13GJzaKlpwGlJD6WsXppJTwepWJUjvaia/view?usp=drivesdk",
+        "10684": "https://drive.google.com/file/d/1M_DckIpVn6NTmV4vwx9Wam9g6DGlJgLV/view?usp=drivesdk",
+        "10493": "https://drive.google.com/file/d/1eRi0Znt4B6Tc3hW8lmlz1Bf4QZLZ-ge5/view?usp=drivesdk",
+        "10611": "https://drive.google.com/file/d/1PyUhqo-7vSOvcpMaGD21MoEz4CDD1OeF/view?usp=drivesdk",
+        "10533": "https://drive.google.com/file/d/1-JBctYw-dSlARTqcrnd_5C-vZri7HgtF/view?usp=drivesdk",
+        "10578": "https://drive.google.com/file/d/1DXsxaHbyxMDDbnaxACu-kcbI15Ga28pY/view?usp=drivesdk",
+        "10952": "https://drive.google.com/file/d/1n3dGzgAnjgOaOfiYGQn-PvILCz4l_ImL/view?usp=drivesdk",
+        "10579": "https://drive.google.com/file/d/1bodkEr99vysnbHhRtkAlHIBh8DgsPfE7/view?usp=drivesdk",
+        "10652": "https://drive.google.com/file/d/1z_VmGP7XKdgdzMG2ttmS2fD2EFqr6Hjs/view?usp=drivesdk",
+        "10620": "https://drive.google.com/file/d/1M_2_F0CorWcLuCAJyClF8D1y3fuFb5PU/view?usp=drivesdk",
+        "10695": "https://drive.google.com/file/d/1KYaeFmbpREe2k7LU5o2N9VlNtoxCTDRu/view?usp=drivesdk",
+        "10542": "https://drive.google.com/file/d/1XMR2gQl3-kYluEYNuZ3QyM1AdFp9zUkn/view?usp=drivesdk",
+        "10543": "https://drive.google.com/file/d/1QxfLHQpTX-Tm5m3wVJYeSziwu_A8Myp8/view?usp=drivesdk",
+        "10587": "https://drive.google.com/file/d/1NLrK04-oIGYuOQSe1YFAPp-mKywvEIdg/view?usp=drivesdk",
+        "10629": "https://drive.google.com/file/d/14J76jgrxb8Gxrrt2VG02BiBMEkZI7c4D/view?usp=drivesdk",
+        "10661": "https://drive.google.com/file/d/1BtBfVneY76PDXHjcB-7j_4SyYG1G8x8B/view?usp=drivesdk",
+        "10663": "https://drive.google.com/file/d/1dlIRLDVMFamapsU8JrCPTFldSjN582LR/view?usp=drivesdk",
+        "10514": "https://drive.google.com/file/d/1Lc5pwZVUFwITKLH9H_k_R8FAVcCkIM0e/view?usp=drivesdk",
+        "10596": "https://drive.google.com/file/d/1IZEBubCY8Ogk3-AKewlIPSwqM1UNFdY0/view?usp=drivesdk",
+        "10598": "https://drive.google.com/file/d/1PDx4Vtw4YF6XfduRwwS6nKZ6sPAC9nCeR-6j9T_/view?usp=drivesdk",
+        "10557": "https://drive.google.com/file/d/1XnqocwSDPBag-bKKeIIBKc1lqHpyjTcE/view?usp=drivesdk",
+        "10517": "https://drive.google.com/file/d/1LSnKKdxAfW5E9aQLom4ZENiTQVLIdgfJ/view?usp=drivesdk",
+        "10558": "https://drive.google.com/file/d/19cnV-Hcn_Sg3VonxzQgnilah0Waqj0Pt/view?usp=drivesdk",
+        "10669": "https://drive.google.com/file/d/1WIt_Q7SJV_5Tr5s_KAIV8uxDw9OkKjBL/view?usp=drivesdk",
+        "10295": "https://drive.google.com/file/d/1O0Nb3fz09-lED35iTF5iPTKkysyE8Ps6/view?usp=drivesdk",
+        "10671": "https://drive.google.com/file/d/1EeeBBxSXkskNZTccShBx66dt-CmA0BBl/view?usp=drivesdk",
+        "10486": "https://drive.google.com/file/d/1M5qFjpPC3BZ5bZS4hw4IzFvPaPDXVoy0/view?usp=drivesdk",
+        "10567": "https://drive.google.com/file/d/1foAyeCsETUrqeg0q7u0ERRY6yEgGumh3/view?usp=drivesdk",
+        "10489": "https://drive.google.com/file/d/1FzLbKr5G8dOQ3ETbjrEW6GfPavXWpc4u/view?usp=drivesdk",
+        "10570": "https://drive.google.com/file/d/1O5gBnnlS4RTy-3s1daDRBY6SI3Ggw30n/view?usp=drivesdk",
+        "10683": "https://drive.google.com/file/d/15X6HVbkrZ-gJO--eUznLeqhTkB5AF79x/view?usp=drivesdk",
+        "10646": "https://drive.google.com/file/d/1G6NAOkWYnKvSijScV6JInLy8hAEYwHfM/view?usp=drivesdk",
+        "10574": "https://drive.google.com/file/d/1MGi31NyXS8cBOUVE-dDGLIfPvD3xLxGH/view?usp=drivesdk",
+        "10494": "https://drive.google.com/file/d/1E3zy81lnNFuOnSPzF2LpfMdMX-n4HK4c/view?usp=drivesdk",
+        "10534": "https://drive.google.com/file/d/1jqZNcGJ6qre-XVxEgVL5rc92oOcEgc57/view?usp=drivesdk",
+        "10613": "https://drive.google.com/file/d/1EamvrRyT7cfvRvFFLUwGdei-zzua72tG/view?usp=drivesdk",
+        "10535": "https://drive.google.com/file/d/1nfkH0rsqt817_G9rDCbpm-hPmFjcDx_j/view?usp=sharing",
+        "10650": "https://drive.google.com/file/d/1HbxUCL6W-BPJKcx9PLu3e3qnNFHl1dAp/view?usp=drivesdk",
+        "10688": "https://drive.google.com/file/d/1HjOgjwWD7qE2hHg0vH7KhTjxYQVRAV8e/view?usp=drivesdk",
+        "10951": "https://drive.google.com/file/d/1hSKpan_YzVhJNVB3XWM30_nSMrZI7RAD/view?usp=drivesdk",
+        "10651": "https://drive.google.com/file/d/1IVc1S8MRtWXHUrYjQV01JoHyuy85bX_e/view?usp=drivesdk",
+        "10499": "https://drive.google.com/file/d/1tdyI01-b_xfdSyc15QwBjJrvZ-AnwMik/view?usp=drivesdk",
+        "10654": "https://drive.google.com/file/d/1J7_K-6gU8QOHkMljMNzL4u9RzDfpSZXq/view?usp=drivesdk",
+        "10692": "https://drive.google.com/file/d/1oCjHeFWc8Fe4zMV1TuL4o9_OXFbU5mi3/view?usp=drivesdk",
+        "10656": "https://drive.google.com/file/d/1Qv6NnoYo_lsE1Nuv8PuUDM7n0S4f5CPh/view?usp=drivesdk",
+        "10501": "https://drive.google.com/file/d/1LZrggjKc9abfWVD5kB5fpqVBOO0ax09p/view?usp=drivesdk",
+        "10623": "https://drive.google.com/file/d/13r1cd0Jlto_4GeYAb-fIcZiK2FEPq46r/view?usp=drivesdk",
+        "10544": "https://drive.google.com/file/d/1TmEZCKjwcXx8keFP3-CbghvLc-28Pxnd/view?usp=drivesdk",
+        "10545": "https://drive.google.com/file/d/1WTwbKz23qT5EmAWbozx-qt8RiR9kqiHv/view?usp=drivesdk",
+        "10469": "https://drive.google.com/file/d/1FtW32tBzFWO4-g75_3GIE2xPN0tqFGLn/view?usp=sharing",
+        "10547": "https://drive.google.com/file/d/1frBV1o8dIYuHOz11fHAshGkwl-RhzhlW/view?usp=drivesdk",
+        "10470": "https://drive.google.com/file/d/1gJ5ZBHrjmo6WKx8pDObfUog4dgG3_LG0/view?usp=drivesdk",
+        "10548": "https://drive.google.com/file/d/10Klk9K-J6E1Vhr7ZpcN5NVGni-nsoda5/view?usp=drivesdk",
+        "10950": "https://drive.google.com/file/d/1o477NjA02ykvR4DR2KmOvw0DUdH7CZ7r/view?usp=drivesdk",
+        "10706": "https://drive.google.com/file/d/1-vVVnxyBBS4t8RhuqDqvVIQaf_k8xajL/view?usp=drivesdk",
+        "10626": "https://drive.google.com/file/d/1ohjwPoyH2mYzEnRSElUXflVwq7vO9NIp/view?usp=drivesdk",
+        "10662": "https://drive.google.com/file/d/11st22ssVLHg3tqgwfZrU-wBooIMWFPNO/view?usp=drivesdk",
+        "10552": "https://drive.google.com/file/d/10yMBgxiqlG9B3h0nuZJJo6S_LVHfD_T7/view?usp=drivesdk",
+        "10593": "https://drive.google.com/file/d/17EZRfHaZfObHElbgWR4kax81-_dwvac2/view?usp=drivesdk",
+        "10666": "https://drive.google.com/file/d/1ypD8kSL_YepGfsCdTNAYqJhnxyqyehwu/view?usp=drivesdk",
+        "10523": "https://drive.google.com/file/d/1dVw7Wrl6oUuLfmXoPSNHFHKLhpl-NLe2/view?usp=drivesdk",
+        "10604": "https://drive.google.com/file/d/1Tjn9y0WTfQnJiyCkCq8u-HErjA4oe5BX/view?usp=drivesdk",
+        "10673": "https://drive.google.com/file/d/1oxqQP4QGin_qFktEwUz46re-KjlwIkIU/view?usp=drivesdk",
+        "10642": "https://drive.google.com/file/d/1Fol1KGnG5Z8NTRsir_W_EE6i6RKQVPhp/view?usp=drivesdk",
+        "10643": "https://drive.google.com/file/d/16nOMjFuAFwNSX_ov5U1gh_fEysNVOcgc/view?usp=drivesdk",
+        "10528": "https://drive.google.com/file/d/1LiMR6PIQRFG6Xnh6lFsjMC4JoU1_PdK1/view?usp=drivesdk",
+        "10610": "https://drive.google.com/file/d/1wDvZdd8FqBGmGaqB3r0KNzzkHWFHK5cj/view?usp=drivesdk",
+        "10492": "https://drive.google.com/file/d/1_-kcvid00lijhh_Xd2965X1rRYPU2NIB/view?usp=drivesdk",
+        "10532": "https://drive.google.com/file/d/1eLswLyjMlLhZLCgEBhTD5_kk4ZV03RvO/view?usp=drivesdk",
+        "10686": "https://drive.google.com/file/d/1MhH-ALS-mBvpLjrFqe3FrrjmZGu6l7Zs/view?usp=drivesdk",
+        "10649": "https://drive.google.com/file/d/1Q58GCrKguWeQWMSqtlmKKvodW4TY-Nqs/view?usp=drivesdk",
+        "10614": "https://drive.google.com/file/d/1lF6qQIE38l5KTMVrXKbjsPWXL9BxdUTJ/view?usp=drivesdk",
+        "10498": "https://drive.google.com/file/d/19gU1o_8HXc08lF28JTIG0G5ciHu_JSdC/view?usp=drivesdk",
+        "10580": "https://drive.google.com/file/d/16DdjMW-2GJkuNPVvOe7aUpNa7YxCEbMS/view?usp=drivesdk",
+        "10689": "https://drive.google.com/file/d/1hlFt562R2wuKZ2g7LdZmXXIIi41AoLB-/view?usp=drivesdk",
+        "10690": "https://drive.google.com/file/d/18rYGKHJdZOJSpqMJ8_9V7Dc4J7rb_NMR/view?usp=drivesdk",
+        "10539": "https://drive.google.com/file/d/1dF_heNwO2-nKeIWNzVICe22Pp4yFODcc/view?usp=drivesdk",
+        "10694": "https://drive.google.com/file/d/1OAftUQiKr0RHKUzxP6tnAo9_er4UZTfF/view?usp=drivesdk",
+        "10696": "https://drive.google.com/file/d/1hpzE8PCTi6ffRPv0jIZPJhymVdxw-4Ot/view?usp=drivesdk",
+        "10503": "https://drive.google.com/file/d/1bRcOhp5d9PkMXmkjK08EwRHQU2ORMa0G/view?usp=drivesdk",
+        "10585": "https://drive.google.com/file/d/1L7lgB0Q460BLA1ZVeVSxr4jZpgaqX3E2/view?usp=drivesdk",
+        "10625": "https://drive.google.com/file/d/1l8odLZYaHb9PjObT2Xc9n4rumaYEfVAP/view?usp=drivesdk",
+        "10513": "https://drive.google.com/file/d/1XViLJ8coprmGD5L-5gFa6akmHAAfjGmf/view?usp=drivesdk",
+        "10956": "https://drive.google.com/file/d/1K-wYzrZDb7Srl_ihM2EI01ZGnV6sOOON/view?usp=drivesdk",
+        "10660": "https://drive.google.com/file/d/1JAbkH7nD6idUl6nm4eYOywF4eqi2Ftp2/view?usp=drivesdk",
+        "10631": "https://drive.google.com/file/d/1FyMeM6T_dUlhBLTm5-Kfe2qzwotBEb-_/view?usp=drivesdk",
+        "10478": "https://drive.google.com/file/d/1ho_uxW-YXPvYJ0QDCgmjFC-Rpxlf2gH0/view?usp=drivesdk",
+        "10664": "https://drive.google.com/file/d/1djOF3IOH0ryBdUSrVp9nDo_dU4Ak5Nvd/view?usp=sharing",
+        "10555": "https://drive.google.com/file/d/1kLGrj7S3cbYO5fbz1xfmyW_NLnHvcPMK/view?usp=drivesdk",
+        "10633": "https://drive.google.com/file/d/1e1SR-6l1Z9R1HAzJE5RReyEJNWN5rP1N/view?usp=drivesdk",
+        "10483": "https://drive.google.com/file/d/1-F_7_P_pCD3hSKGb6O1Igs6PZ3a9TOpU/view?usp=drivesdk",
+        "10484": "https://drive.google.com/file/d/1ciT4dQLRtd-r8NyPCL3kz3fZrX1mOkV0/view?usp=drivesdk",
+        "10559": "https://drive.google.com/file/d/1Ll192gFm3nKYdTypZyeX5lAyJjQL-XDF/view?usp=drivesdk",
+        "10635": "https://drive.google.com/file/d/1kA3Dc6BCEsOAGb4GExxWx5kW91zwO7Sa/view?usp=drivesdk",
+        "10602": "https://drive.google.com/file/d/1A8sNmFDHqdBYFGQzdpi5g0wnudtWBL-g/view?usp=drivesdk",
+        "10485": "https://drive.google.com/file/d/1EpqRINy2mxaC3YD28BPT794seqVhwe37/view?usp=drivesdk",
+        "10526": "https://drive.google.com/file/d/1dg27g0eRR_8KSntz9nrvOhC52FGvJSa0/view?usp=drivesdk",
+        "10676": "https://drive.google.com/file/d/1hjTqAECoyLgwLWyadU3jTSB4-uE3Tvr0/view?usp=drivesdk",
+        "10677": "https://drive.google.com/file/d/1wk50nDP2HiczAJ7qeEobxHeyMi0DqzD5/view?usp=sharing",
+        "10680": "https://drive.google.com/file/d/1hFkr1afh8Ad5MI3UNYFRxqN9u-TJGyAB/view?usp=drivesdk",
+        "10608": "https://drive.google.com/file/d/1av9BdGLgN_IZi6xLdSMwe_m1-11DAsT3/view?usp=drivesdk",
+        "10490": "https://drive.google.com/file/d/1YRO6zDeGrNbI6gxXbD4V1shExIFwHP8Q/view?usp=drivesdk",
+        "10531": "https://drive.google.com/file/d/1zhb-ZirhwGr4ZBnQKaT2dNOyb2BbHGcj/view?usp=drivesdk",
+        "10575": "https://drive.google.com/file/d/1ONxASvVWxRZ0uoBIPGfMqEJE-gQPYS9n/view?usp=drivesdk",
+        "10576": "https://drive.google.com/file/d/1TQQKt37fBs0lT1kNKN4fhlu05Pzdw8fm/view?usp=drivesdk",
+        "10577": "https://drive.google.com/file/d/1g5F8x1iWHoIE7hvhdo1cZrC0umWSz1-o/view?usp=drivesdk",
+        "10648": "https://drive.google.com/file/d/1Vw8RHtft_BfyoGx6RlYRcQz1bXYliWC4/view?usp=drivesdk",
+        "10617": "https://drive.google.com/file/d/1HfbkeC3eH2Zl9aayKKzlI-2M3qa2QI5Z/view?usp=drivesdk",
+        "10618": "https://drive.google.com/file/d/11qT33PZElfszQASOey-kIEgr4FQ7qqIK/view?usp=drivesdk",
+        "10500": "https://drive.google.com/file/d/1fzzDp04jN3Fz97eIS0FcAimudkO1o60v/view?usp=drive_link",
+        "10691": "https://drive.google.com/file/d/1JkhdJO48_hq7rGxrTECfaqpS3bFQEcJU/view?usp=drivesdk",
+        "10538": "https://drive.google.com/file/d/1O_-Ueqj3F7PU433CvP_Is3T4qzX2GUbC/view?usp=drivesdk",
+        "10540": "https://drive.google.com/file/d/1LVQ0gIUOaTVWjN1hEPenzOgFZvluzG89/view?usp=drivesdk",
+        "10697": "https://drive.google.com/file/d/1Ayuc1O91LXC5pIyhNUYaCQZfYjXT4jUb/view?usp=drivesdk",
+        "10582": "https://drive.google.com/file/d/1cZVZZU0-kQHnIpqWz2WFO3jRx7_ahJDp/view?usp=drivesdk",
+        "10659": "https://drive.google.com/file/d/1ncoOILMiMIzIKtdb7skESC_Vnfx4JQvY/view?usp=drivesdk",
+        "10508": "https://drive.google.com/file/d/1ERJqbOP0Yw6qX5DJ3WMcCadTTGAgSZWY/view?usp=drivesdk",
+        "10477": "https://drive.google.com/file/d/1PRauc8tTXUmU01uSpuDjYau8UIdYuVs1/view?usp=drivesdk",
+        "10553": "https://drive.google.com/file/d/19FXqFNY6KqWzsgC8S_LHKqC1_huvBNpW/view?usp=drivesdk",
+        "10594": "https://drive.google.com/file/d/1iZtHz3c35rwG-YWIwRuZ_r6wGY2mK_T7/view?usp=drivesdk",
+        "10482": "https://drive.google.com/file/d/1s_aa2ZF1_67cvhucfz6Cs5QAk_19fMs_/view?usp=drivesdk",
+        "10634": "https://drive.google.com/file/d/1k05WoivgJnYWtgVSRykTSJ3QWfrGglvS/view?usp=drivesdk",
+        "10519": "https://drive.google.com/file/d/1KNGsvWFLGmjD6K7Jmq2NnQyKIgIK1EL5/view?usp=sharing",
+        "10560": "https://drive.google.com/file/d/11DyTcym6h_Miq8Z_IwvYp3OG4sSrtUkY/view?usp=drivesdk",
+        "10601": "https://drive.google.com/file/d/1hpcZrfIKJyepPVTE71eSle2GyfE8DIi9/view?usp=sharing",
+        "10670": "https://drive.google.com/file/d/1MZ4EMpOzoHlnTPfTKXLl7mv9TevASIHR/view?usp=drivesdk",
+        "10644": "https://drive.google.com/file/d/170Jm2FUxeUl63ecNVums4ljLBxEYEc4b/view?usp=sharing",
+        "10681": "https://drive.google.com/file/d/1xLRZG4x_iNTmRvnj3v_dg8J3m9MHJ5b3/view?usp=drivesdk",
+        "10573": "https://drive.google.com/file/d/1W3o_p-HyA3bHJofeVAgsEkuypXC0ki71/view?usp=sharing",
+        "10495": "https://drive.google.com/file/d/1nA3cLWeuPz9TVwdbTiaXIU4Ue_Jk6fW4/view?usp=drivesdk",
+        "10655": "https://drive.google.com/file/d/1rnYbq8Gbd3lzX2wpVoV34iav61Y5uujP/view?usp=drivesdk",
+        "10693": "https://drive.google.com/file/d/17vJJaQ3eCUbeaFSZj9DisH0HK9wK0eRt/view?usp=drivesdk",
+        "10658": "https://drive.google.com/file/d/10z7HVwQlOYyDS6Y425cLF4p6iPcjgUWU/view?usp=drivesdk",
+        "10541": "https://drive.google.com/file/d/1RFr86aWkOQ8qrLy0qgIyL7de1h0RVKiT/view?usp=drivesdk"
+    };
+
+    function prosesCek() {
+        const input = document.getElementById('nisInput').value.trim();
+        const msgBox = document.getElementById('msg');
+        
+        if (dataSKL[input]) {
+            msgBox.className = 'success';
+            msgBox.innerHTML = '<i class="fas fa-check-circle"></i> NIS Terdaftar. Mengalihkan ke dokumen...';
+            msgBox.style.display = 'block';
+            setTimeout(() => {
+                window.location.href = dataSKL[input];
+            }, 1200);
+        } else {
+            msgBox.className = 'error';
+            msgBox.innerHTML = '<i class="fas fa-times-circle"></i> NIS tidak ditemukan. Silakan cek kembali.';
+            msgBox.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
